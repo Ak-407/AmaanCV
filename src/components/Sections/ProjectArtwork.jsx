@@ -1,9 +1,16 @@
 import React from 'react';
 
-// Abstract covers identify each project without claiming to be screenshots of a live app.
 export default function ProjectArtwork({ kind }) {
   let contents;
   switch (kind) {
+    case 'jkstream':
+      contents = <div className="stream-preview">
+        <img className="stream-desktop" width="1200" height="800" loading="lazy" decoding="async" alt=""
+          src={process.env.PUBLIC_URL + '/assets/jk-stream-desktop.webp'} />
+        <img className="stream-mobile" width="390" height="760" loading="lazy" decoding="async" alt=""
+          src={process.env.PUBLIC_URL + '/assets/jk-stream-mobile.webp'} />
+      </div>;
+      break;
     case 'forecast':
       contents = <><div className="weather-orbits"><i /><i /><i /></div><div className="weather-sun" /><div className="weather-horizon" /></>;
       break;

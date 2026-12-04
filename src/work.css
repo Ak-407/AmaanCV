@@ -24,7 +24,14 @@
 .archive-controls { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: .8rem; font-size: .8rem; overflow-wrap: anywhere; }
 .archive-controls button { width: 44px; height: 44px; flex: none; border: 1px solid var(--teal); border-radius: 50%; }
 
-/* Each cover has its own silhouette. The poster shapes share the site's six ink colors. */
+.art-jkstream { container-type: size; background: linear-gradient(140deg, var(--mint), var(--teal)); color: var(--navy); }
+.art-jkstream::after { z-index: -1; }
+.stream-preview { position: relative; width: 89%; width: min(89cqw, 146cqh); aspect-ratio: 1.72; }
+.stream-preview img { position: absolute; display: block; height: auto; border: 2px solid var(--navy); background: white; }
+.stream-desktop { width: 86%; left: 0; top: 5%; border-radius: .45rem; box-shadow: 0 .6rem 1.3rem rgba(26,31,46,.2); }
+.stream-mobile { width: 24%; right: 0; bottom: 0; border-radius: clamp(.4rem,1.2vw,.9rem); box-shadow: -.22rem .4rem .85rem rgba(26,31,46,.28); }
+
+/* The other project covers use abstract shapes in the portfolio colors. */
 .art-forecast { background: var(--mint); color: var(--navy); }
 .weather-sun { width: 33%; aspect-ratio: 1; border-radius: 50%; margin: -8% 0 0 20%; background: var(--navy); }
 .weather-horizon { position: absolute; inset: 52% -5% -20%; background: repeating-linear-gradient(0deg, var(--navy) 0 2px, var(--mint) 2px 9px); border-radius: 52% 50% 0 0; transform: rotate(-9deg); }

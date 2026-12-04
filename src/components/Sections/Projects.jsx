@@ -33,7 +33,7 @@ export default function Projects() {
   const shown = useMemo(() => {
     const term = query.trim().toLowerCase();
     return projects.filter(p => (!liveOnly || !p.demoOffline) &&
-      [p.title, p.description, ...p.technologies].join(' ').toLowerCase().includes(term));
+      [p.title, p.id, p.description, ...p.technologies].join(' ').toLowerCase().includes(term));
   }, [query, liveOnly]);
   const active = Math.max(0, shown.findIndex(p => p.id === activeId));
   const current = shown[active];
@@ -92,7 +92,7 @@ export default function Projects() {
         key={project.id} hidden={!shown.includes(project)} data-project={project.id} aria-labelledby={'title-' + project.id}>
         <div className="mobile-art"><ProjectArtwork kind={project.art} /></div>
         <div className="project-content" data-reveal>
-          <span className="small-type project-number">Project {String(index + 1).padStart(2, '0')}</span>
+          <span className="small-type project-number">{project.credit || 'Project ' + String(index + 1).padStart(2, '0')}</span>
           <h3 id={'title-' + project.id}>{project.title}</h3><p>{project.description}.</p>
           <ul className="chips">{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
           <div className="links">{project.demoOffline ? <small>Demo offline</small> : <a href={project.liveLink} aria-label={'Live site for ' + project.title}><RollingLabel>Live site <Arrow /></RollingLabel></a>}
