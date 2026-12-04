@@ -1,9 +1,10 @@
 import React, { useRef } from 'react';
 import { Arrow, followPointer, resetPointer, RollingLabel } from '../UI/PortfolioMotion';
 import SmokeSurface from '../UI/SmokeSurface';
+import { jkStream } from '../../portfolioData';
 
 const base = process.env.PUBLIC_URL;
-const roles = ['Full stack development', 'Machine learning', 'Web security', 'Founder of JKStream'];
+const roles = ['Full stack development', 'Machine learning', 'Web security', 'Founder of ' + jkStream.title];
 
 function Portrait({ effects, theme }) {
   const film = useRef(null);
@@ -51,7 +52,7 @@ export default function Hero({ effects, theme }) {
           <span className="type-mask"><span>Full stack</span></span>{' '}
           <span className="type-mask"><em>developer.</em></span>
         </h1>
-        <p className="lede">I build secure web applications and AI tools. At <strong>JKStream</strong>, I bring verified job updates to people in Kashmir.</p>
+        <p className="lede">I build secure web applications and AI tools. I founded <strong><a href={jkStream.liveLink}>{jkStream.title}</a></strong> to help people find jobs and exam notices across Jammu &amp; Kashmir.</p>
         <div className="actions"><a className="button primary" download href={base + '/assets/Amaan-Iqbal-CV.pdf'}><RollingLabel>Download CV</RollingLabel><Arrow direction="down" /></a>
           <a className="button button-line" href="#contact"><RollingLabel>Contact me</RollingLabel><Arrow /></a></div>
       </div>
