@@ -5,7 +5,7 @@ export const jkStream = {
   credit: 'Featured project · Founder & tech lead',
   description: 'I turned an idea from my B.Tech at IUST into a jobs and exam portal for Jammu & Kashmir. I built the recruitment feeds, the StreamChat career assistant and a community job board where members can publish vacancies with salary and eligibility details',
   technologies: ['Python', 'Flask', 'Neon PostgreSQL', 'Gemini API'],
-  liveLink: 'https://jkjobs.vercel.app/',
+  liveLink: 'https://jkstream.vercel.app/',
   githubLink: 'https://github.com/Ak-407/jkstream_'
 };
 
